@@ -1,0 +1,14 @@
+{
+  "name": "rpg-dateutil",
+  "version": "1.0.0",
+  "description": "Date utility service program for ILE RPG IV: business days, ISO weeks, day-count conventions, quarter arithmetic, NZ holidays, Easter, age calculation, and date formatting.",
+  "author": "Zane Hambly",
+  "license": "Apache-2.0",
+  "language": "rpg",
+  "repository": "https://github.com/Zaneham/mpb-registry",
+  "files": [
+    "DTUTIL.RPGLE",
+    "DTUTIL_H.RPGLE",
+    "README.txt"
+  ]
+}
