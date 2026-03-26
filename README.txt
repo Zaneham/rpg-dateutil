@@ -61,6 +61,7 @@ Holidays:
   dt_easter(year)          Easter Sunday (Gregorian)
   dt_gfri(year)            Good Friday
   dt_emon(year)            Easter Monday
+  dt_mtk(year)             Matariki date (2022-2052)
   dt_nzhol(date)           Is NZ public holiday?
 
 Day-Count Conventions (Finance):
@@ -91,8 +92,8 @@ Covers all 11 NZ public holidays per the Holidays Act 2003:
   - Waitangi Day (with mondayisation)
   - ANZAC Day (with mondayisation)
   - Good Friday + Easter Monday
+  - Matariki (legislated dates, 2022-2052)
   - King's Birthday (1st Monday of June)
-  - Matariki (TODO: table for 2022-2052)
   - Labour Day (4th Monday of October)
   - Christmas Day + Boxing Day (with mondayisation)
 

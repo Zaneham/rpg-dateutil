@@ -123,6 +123,10 @@ DCL-PR dt_emon DATE EXTPROC('DT_EMON');
   year INT(10) CONST;
 END-PR;
 
+DCL-PR dt_mtk DATE EXTPROC('DT_MTK');
+  year INT(10) CONST;
+END-PR;
+
 DCL-PR dt_nzhol IND EXTPROC('DT_NZHOL');
   inDate DATE CONST;
 END-PR;

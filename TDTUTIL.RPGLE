@@ -184,6 +184,17 @@ chk('nzhol: Christmas' : dt_nzhol(D'2026-12-25'));
 // Random Tuesday — not a holiday
 chk('nzhol: random Tue' : NOT dt_nzhol(D'2026-03-24'));
 
+// ---- Matariki ----
+// Te Kāhui o Matariki Public Holiday Act 2022
+chkd('mtk: 2022' : dt_mtk(2022) : D'2022-06-24');
+chkd('mtk: 2026' : dt_mtk(2026) : D'2026-07-10');
+chkd('mtk: 2033' : dt_mtk(2033) : D'2033-06-24');
+chkd('mtk: 2052' : dt_mtk(2052) : D'2052-06-21');
+chk('nzhol: Matariki 2026' : dt_nzhol(D'2026-07-10'));
+chk('nzhol: Matariki 2024' : dt_nzhol(D'2024-06-28'));
+chk('nzhol: Matariki 2025' : dt_nzhol(D'2025-06-20'));
+chk('nzhol: day before Matariki' : NOT dt_nzhol(D'2026-07-09'));
+
 // ---- Age ----
 chki('age: basic' : dt_age(D'1990-06-15' : D'2026-03-26') : 35);
 chki('age: before bday' : dt_age(D'1990-06-15' : D'2026-06-14') : 35);

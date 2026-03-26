@@ -669,6 +669,69 @@ END-PROC;
 
 
 // ================================================================
+// dt_mtk -- Matariki public holiday date for given year.
+// ================================================================
+// Te Kāhui o Matariki Public Holiday Act 2022, Schedule 1.
+// Returns the legislated Matariki Friday for 2022-2052.
+// Returns D'0001-01-01' for years outside the table,
+// because the stars haven't been consulted that far out yet.
+//
+// These dates follow the Maramataka (Māori lunar calendar)
+// and the heliacal rising of the Matariki star cluster
+// (Pleiades/M45). Not algorithmically derivable — each date
+// was set by the Te Kāhui o Matariki advisory committee
+// and enacted by Parliament. All fall on a Friday.
+
+DCL-PROC dt_mtk EXPORT;
+  DCL-PI dt_mtk DATE;
+    year INT(10) CONST;
+  END-PI;
+
+  // 31 legislated dates, 2022-2052.
+  // Stored as MMDD for compactness — all are June or July.
+  DCL-S mmdd INT(10);
+
+  SELECT;
+    WHEN year = 2022; mmdd = 0624;
+    WHEN year = 2023; mmdd = 0714;
+    WHEN year = 2024; mmdd = 0628;
+    WHEN year = 2025; mmdd = 0620;
+    WHEN year = 2026; mmdd = 0710;
+    WHEN year = 2027; mmdd = 0625;
+    WHEN year = 2028; mmdd = 0714;
+    WHEN year = 2029; mmdd = 0706;
+    WHEN year = 2030; mmdd = 0621;
+    WHEN year = 2031; mmdd = 0711;
+    WHEN year = 2032; mmdd = 0702;
+    WHEN year = 2033; mmdd = 0624;
+    WHEN year = 2034; mmdd = 0707;
+    WHEN year = 2035; mmdd = 0629;
+    WHEN year = 2036; mmdd = 0718;
+    WHEN year = 2037; mmdd = 0710;
+    WHEN year = 2038; mmdd = 0625;
+    WHEN year = 2039; mmdd = 0715;
+    WHEN year = 2040; mmdd = 0706;
+    WHEN year = 2041; mmdd = 0719;
+    WHEN year = 2042; mmdd = 0711;
+    WHEN year = 2043; mmdd = 0703;
+    WHEN year = 2044; mmdd = 0624;
+    WHEN year = 2045; mmdd = 0707;
+    WHEN year = 2046; mmdd = 0629;
+    WHEN year = 2047; mmdd = 0719;
+    WHEN year = 2048; mmdd = 0703;
+    WHEN year = 2049; mmdd = 0625;
+    WHEN year = 2050; mmdd = 0715;
+    WHEN year = 2051; mmdd = 0630;
+    WHEN year = 2052; mmdd = 0621;
+    OTHER;
+      RETURN D'0001-01-01';  // outside legislated range
+  ENDSL;
+
+  RETURN %DATE(year * 10000 + mmdd : *ISO0);
+END-PROC;
+
+
+// ================================================================
 // dt_nzhol -- Is this a New Zealand public holiday?
 // ================================================================
 // The Holidays Act 2003: 11 public holidays per year.
@@ -746,9 +809,15 @@ DCL-PROC dt_nzhol EXPORT;
     RETURN *ON;
   ENDIF;
 
-  // Matariki — variable date, set by legislation
-  // (too complex for a lookup; would need a table per year)
-  // TODO: add Matariki table for 2022-2052
+  // Matariki — Te Kāhui o Matariki Public Holiday Act 2022
+  // Schedule 1: dates through 2052. Based on the Maramataka
+  // (Maori lunar calendar), not computable from first principles
+  // unless you fancy reimplementing Polynesian star navigation.
+  // Verified against legislation.govt.nz, 2026-03-26.
+  h = dt_mtk(y);
+  IF h > D'0001-01-03' AND inDate = h;
+    RETURN *ON;
+  ENDIF;
 
   // King's Birthday — first Monday of June
   h = %DATE(y * 10000 + 601 : *ISO0);

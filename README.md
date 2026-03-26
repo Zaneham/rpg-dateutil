@@ -128,6 +128,7 @@ easter = dt_easter(2026);  // 2026-04-05
 | `dt_easter(year)` | Easter Sunday (Gregorian, 1583-9999) |
 | `dt_gfri(year)` | Good Friday |
 | `dt_emon(year)` | Easter Monday |
+| `dt_mtk(year)` | Matariki date (2022-2052, legislated) |
 | `dt_nzhol(date)` | Is NZ public holiday? |
 
 ### Day-Count Conventions (Finance)
@@ -158,11 +159,12 @@ Implements all public holidays per the Holidays Act 2003 with mondayisation:
 - Waitangi Day (6 Feb)
 - ANZAC Day (25 Apr)
 - Good Friday + Easter Monday
+- Matariki (legislated dates, 2022-2052)
 - King's Birthday (1st Monday of June)
 - Labour Day (4th Monday of October)
 - Christmas Day + Boxing Day
 
-Matariki dates are legislated per-year and not yet included (TODO: 2022-2052 table).
+Matariki dates are from Schedule 1 of the Te Kāhui o Matariki Public Holiday Act 2022, verified against `legislation.govt.nz`. All 31 dates confirmed as Fridays.
 
 Regional anniversary days are not included.
 

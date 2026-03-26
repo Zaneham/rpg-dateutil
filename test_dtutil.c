@@ -206,7 +206,28 @@ static int dt_age(dt_t birth, dt_t asof)
     return age;
 }
 
-/* ---- NZ Holidays (simplified) ---- */
+/* ---- Matariki (legislated table, 2022-2052) ---- */
+
+static dt_t dt_mtk(int y)
+{
+    /* Te Kāhui o Matariki Public Holiday Act 2022, Schedule 1 */
+    static const struct { int yr; int mm; int dd; } tbl[] = {
+        {2022,6,24},{2023,7,14},{2024,6,28},{2025,6,20},{2026,7,10},
+        {2027,6,25},{2028,7,14},{2029,7, 6},{2030,6,21},{2031,7,11},
+        {2032,7, 2},{2033,6,24},{2034,7, 7},{2035,6,29},{2036,7,18},
+        {2037,7,10},{2038,6,25},{2039,7,15},{2040,7, 6},{2041,7,19},
+        {2042,7,11},{2043,7, 3},{2044,6,24},{2045,7, 7},{2046,6,29},
+        {2047,7,19},{2048,7, 3},{2049,6,25},{2050,7,15},{2051,6,30},
+        {2052,6,21},
+    };
+    int i;
+    for (i = 0; i < 31; i++)
+        if (tbl[i].yr == y)
+            return dt_mk(y, tbl[i].mm, tbl[i].dd);
+    return dt_mk(1, 1, 1);  /* outside range */
+}
+
+/* ---- NZ Holidays ---- */
 
 static dt_t mondayise(dt_t h)
 {
@@ -235,6 +256,9 @@ static int dt_nzhol(dt_t d)
     /* Good Friday / Easter Monday */
     if (d == dt_add(dt_easter(y), -2)) return 1;
     if (d == dt_add(dt_easter(y), 1)) return 1;
+    /* Matariki */
+    h = dt_mtk(y);
+    if (h != dt_mk(1,1,1) && d == h) return 1;
     /* King's Birthday: 1st Monday of June */
     h = dt_mk(y,6,1);
     if (dt_dow(h) != 1) h = dt_add(h, (8 - dt_dow(h)) % 7);
@@ -335,6 +359,28 @@ int main(void)
     CHK("nzhol: ANZAC 2026 Sat->Mon", dt_nzhol(20260427));
     CHK("nzhol: NY 2027 Fri", dt_nzhol(20270101));
     CHK("nzhol: Labour 2026", dt_nzhol(20261026));
+
+    /* Matariki */
+    CHKI("mtk: 2022", dt_mtk(2022), 20220624);
+    CHKI("mtk: 2026", dt_mtk(2026), 20260710);
+    CHKI("mtk: 2033", dt_mtk(2033), 20330624);
+    CHKI("mtk: 2052", dt_mtk(2052), 20520621);
+    CHK("nzhol: Matariki 2026", dt_nzhol(20260710));
+    CHK("nzhol: Matariki 2024", dt_nzhol(20240628));
+    CHK("nzhol: Matariki 2025", dt_nzhol(20250620));
+    CHK("nzhol: day before Matariki", !dt_nzhol(20260709));
+    /* Verify all 31 dates are Fridays */
+    {
+        int mtk_ok = 1, yr;
+        for (yr = 2022; yr <= 2052; yr++) {
+            dt_t md = dt_mtk(yr);
+            if (md != dt_mk(1,1,1) && dt_dow(md) != 5) {
+                printf("  Matariki %d is not a Friday!\n", yr);
+                mtk_ok = 0;
+            }
+        }
+        CHK("mtk: all 31 dates are Fridays", mtk_ok);
+    }
 
     /* Age */
     CHKI("age: basic", dt_age(19900615, 20260326), 35);
